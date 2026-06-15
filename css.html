@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS | Darsheel Chapagai</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Source+Code+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; min-height: 100vh; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #eef2f7;
+  color: #0d1b2a;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.site-nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #c9d8e8;
+  padding: 14px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.site-nav-brand {
+  font-weight: 900; font-size: 1.3rem;
+  color: #1a56a0; text-decoration: none;
+}
+.site-nav-links { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; }
+.site-nav-links a {
+  font-size: 0.82rem; font-weight: 600;
+  color: #0d1b2a; text-decoration: none;
+  padding: 7px 18px; border-radius: 50px;
+  transition: all 0.2s; border: 1px solid transparent;
+}
+.site-nav-links a:hover  { background: #1a56a0; color: white; }
+.site-nav-links a.active { background: #1a56a0; color: white; }
+.page { width: 100%; padding: 60px 80px 80px; }
+.page-header {
+  margin-bottom: 52px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #c9d8e8;
+}
+.page-eyebrow {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.78rem; color: #1a56a0;
+  background: rgba(26,86,160,0.08);
+  padding: 5px 16px; border-radius: 50px;
+  display: inline-block; margin-bottom: 18px;
+  letter-spacing: 0.04em; font-weight: 500;
+}
+.page-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -0.02em; margin-bottom: 16px;
+  color: #0d1b2a;
+}
+.page-title span {
+  background: linear-gradient(135deg, #1a56a0, #2e86c1);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-intro {
+  font-size: 1.02rem; color: #4a6580;
+  max-width: 700px; line-height: 1.85;
+  font-weight: 400;
+}
+.section-block { margin-bottom: 60px; }
+.section-block h2 {
+  font-size: 1.35rem; font-weight: 800;
+  color: #0d1b2a; margin-bottom: 6px;
+}
+.section-block .sub {
+  font-size: 0.9rem; color: #7a95b0; margin-bottom: 24px;
+  font-weight: 400;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px; margin-bottom: 20px;
+}
+.card {
+  background: white; border: 1px solid #c9d8e8;
+  border-radius: 18px; padding: 30px;
+  transition: all 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(26,86,160,0.12);
+  border-color: #1a56a0;
+}
+.card-icon  { font-size: 1.9rem; margin-bottom: 12px; }
+.card-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 8px; color: #0d1b2a; }
+.card-text  { font-size: 0.87rem; color: #4a6580; line-height: 1.75; }
+.demo-box {
+  background: white; border: 1px solid #c9d8e8;
+  border-radius: 18px; overflow: hidden; margin-bottom: 20px;
+}
+.demo-bar {
+  background: #0d1b2a; padding: 10px 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.demo-dot { width: 11px; height: 11px; border-radius: 50%; }
+.dd-r{background:#ff5f57;} .dd-y{background:#febc2e;} .dd-g{background:#28c840;}
+.demo-bar-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem; color: #555;
+  margin-left: auto; letter-spacing: 0.08em;
+}
+.demo-inner { padding: 36px; }
+.code-block {
+  background: #0d1b2a; border-radius: 14px;
+  padding: 28px 32px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.83rem; line-height: 1.9;
+  color: #c9d8e8; overflow-x: auto;
+  border-left: 4px solid #1a56a0;
+  margin-bottom: 20px;
+}
+.ck{color:#c792ea;} .cs{color:#c3e88d;} .cc{color:#546e7a;} .ct{color:#89ddff;} .ca{color:#f07178;} .cv{color:#ffcb6b;}
+.stack-diagram { display: flex; flex-direction: column; gap: 5px; margin-bottom: 24px; }
+.stack-layer {
+  padding: 18px 28px; border-radius: 10px; color: white;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Source Code Pro', monospace; font-size: 0.85rem;
+}
+.stack-layer .layer-tag { font-size: 0.65rem; opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase; }
+.sl1{background:#0c2340;} .sl2{background:#154882;} .sl3{background:#1a56a0;}
+.sl4{background:#a5b4fc;color:#1e1b4b;} .sl5{background:#e0e7ff;color:#1e1b4b;}
+.site-footer {
+  padding: 28px 80px; border-top: 1px solid #c9d8e8;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  font-size: 0.82rem; color: #7a95b0;
+}
+.site-footer strong { color: #1a56a0; }
+@media (max-width: 900px) {
+  .site-nav { padding: 12px 20px; }
+  .site-nav-links a { padding: 5px 10px; font-size: 0.72rem; }
+  .page { padding: 40px 24px 60px; }
+  .site-footer { padding: 24px; }
+}
+</style>
+
+</head>
+<body>
+<nav class="site-nav">
+  <a class="site-nav-brand" href="index.html">DC</a>
+  <ul class="site-nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="fullstack.html" >Full Stack</a></li>
+    <li><a href="html.html" >HTML</a></li>
+    <li><a href="css.html" class='active'>CSS</a></li>
+    <li><a href="bootstrap.html" >Bootstrap</a></li>
+    <li><a href="javascript.html" >JavaScript</a></li>
+  </ul>
+</nav>
+<div class="page">
+  <div class="page-header">
+    
+    <h1 class="page-title">Cascading Style <span>Sheets</span></h1>
+    <p class="page-intro">CSS, which stands for Cascading Style Sheets, is the language used to control the visual presentation of HTML documents. It handles everything from colours, fonts, and spacing to complex multi-column layouts and smooth animations. The cascading part of the name refers to the rules that determine which styles apply when multiple declarations target the same element, taking into account specificity, inheritance, and source order.</p>
+  </div>
+
+  <div class="section-block">
+    <h2>Key Concepts in CSS</h2>
+    <p class="sub">CSS gives web pages their visual identity through a powerful and flexible set of styling rules.</p>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon">📦</div><div class="card-title">The Box Model</div><p class="card-text">Every HTML element is represented as a rectangular box made up of four areas: the content area, padding, border, and margin. The padding adds space inside the element between the content and the border. The margin adds space outside the element, separating it from neighbouring elements. Setting box-sizing to border-box ensures padding and border are included in the declared width.</p></div>
+      <div class="card"><div class="card-icon">🔲</div><div class="card-title">Flexbox Layout</div><p class="card-text">Flexbox is a one-dimensional layout system that arranges items along a single axis, either a row or a column. The parent container becomes a flex container using display flex, and child items become flex items that can grow, shrink, and align themselves flexibly. Properties such as justify-content, align-items, gap, and flex-wrap give precise control over spacing and alignment.</p></div>
+      <div class="card"><div class="card-icon">🗂️</div><div class="card-title">CSS Grid</div><p class="card-text">CSS Grid is a two-dimensional layout system that controls both rows and columns simultaneously. It allows developers to define a grid structure on the parent element and place child items precisely within it using grid-template-columns, grid-template-rows, and the grid-column and grid-row placement properties. Grid is ideal for complex page layouts such as dashboards and galleries.</p></div>
+      <div class="card"><div class="card-icon">🎨</div><div class="card-title">CSS Custom Properties</div><p class="card-text">Custom properties, often called CSS variables, allow values to be defined once and reused throughout a stylesheet. They are declared on the root selector using double-dash prefixes such as --primary-colour and referenced using the var function. This creates a centralised design system where changing a single variable updates the corresponding value across the entire stylesheet.</p></div>
+      <div class="card"><div class="card-icon">✨</div><div class="card-title">Transitions and Animations</div><p class="card-text">CSS transitions animate changes to property values smoothly over a specified duration using the transition property. CSS animations use the at-keyframes rule to define sequences of states that an element moves through over time. Both techniques allow rich visual feedback and motion without any JavaScript, improving user experience significantly.</p></div>
+      <div class="card"><div class="card-icon">📱</div><div class="card-title">Responsive Design</div><p class="card-text">Media queries allow different CSS rules to apply at different screen widths, making websites adapt to mobile, tablet, and desktop screens. The mobile-first approach writes base styles for small screens and uses min-width media queries to add complexity for larger displays. Relative units such as percent, em, rem, vw, and vh help elements scale fluidly.</p></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2>Live Demo — Hover Transitions</h2>
+    <p class="sub">The transition property smoothly animates changes on hover. No JavaScript is involved.</p>
+    <div class="demo-box">
+      <div class="demo-bar"><div class="demo-dot dd-r"></div><div class="demo-dot dd-y"></div><div class="demo-dot dd-g"></div><span class="demo-bar-label">CSS TRANSITIONS</span></div>
+      <div class="demo-inner">
+        <p style="font-size:0.82rem;color:#7a95b0;margin-bottom:20px;font-family:'Source Code Pro',monospace;">Hover each box to see CSS transitions in action</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="width:90px;height:90px;background:#1a56a0;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.72rem;font-family:'Source Code Pro',monospace;cursor:pointer;transition:all 0.35s ease;" onmouseover="this.style.transform='rotate(15deg) scale(1.15)';this.style.borderRadius='50%'" onmouseout="this.style.transform='';this.style.borderRadius='12px'">Hover</div>
+          <div style="width:90px;height:90px;background:#2e86c1;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.72rem;font-family:'Source Code Pro',monospace;cursor:pointer;transition:all 0.35s ease;" onmouseover="this.style.transform='rotate(15deg) scale(1.15)';this.style.borderRadius='50%'" onmouseout="this.style.transform='';this.style.borderRadius='12px'">Hover</div>
+          <div style="width:90px;height:90px;background:#28c840;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.72rem;font-family:'Source Code Pro',monospace;cursor:pointer;transition:all 0.35s ease;" onmouseover="this.style.transform='rotate(15deg) scale(1.15)';this.style.borderRadius='50%'" onmouseout="this.style.transform='';this.style.borderRadius='12px'">Hover</div>
+          <div style="width:90px;height:90px;background:#febc2e;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.72rem;font-family:'Source Code Pro',monospace;cursor:pointer;transition:all 0.35s ease;" onmouseover="this.style.transform='rotate(15deg) scale(1.15)';this.style.borderRadius='50%'" onmouseout="this.style.transform='';this.style.borderRadius='12px'">Hover</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2>Live Demo — Flexbox and Grid</h2>
+    <p class="sub">Two of the most important layout tools in modern CSS, demonstrated side by side.</p>
+    <div class="demo-box">
+      <div class="demo-bar"><div class="demo-dot dd-r"></div><div class="demo-dot dd-y"></div><div class="demo-dot dd-g"></div><span class="demo-bar-label">FLEXBOX</span></div>
+      <div class="demo-inner">
+        <p style="font-size:0.8rem;color:#7a95b0;margin-bottom:12px;font-family:'Source Code Pro',monospace;">display: flex with justify-content: space-between</p>
+        <div style="display:flex;gap:12px;justify-content:space-between;background:#eef2f7;padding:20px;border-radius:12px;margin-bottom:28px;">
+          <div style="flex:1;background:#1a56a0;color:white;padding:16px;border-radius:10px;text-align:center;font-family:'Source Code Pro',monospace;font-size:0.78rem;">Item 1</div>
+          <div style="flex:1;background:#2e86c1;color:white;padding:16px;border-radius:10px;text-align:center;font-family:'Source Code Pro',monospace;font-size:0.78rem;">Item 2</div>
+          <div style="flex:1;background:#28c840;color:white;padding:16px;border-radius:10px;text-align:center;font-family:'Source Code Pro',monospace;font-size:0.78rem;">Item 3</div>
+        </div>
+        <p style="font-size:0.8rem;color:#7a95b0;margin-bottom:12px;font-family:'Source Code Pro',monospace;">display: grid with grid-column spanning</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div style="background:#1a56a0;color:white;padding:14px;border-radius:10px;font-family:'Source Code Pro',monospace;font-size:0.72rem;text-align:center;">col 1</div>
+          <div style="background:#1a56a0;color:white;padding:14px;border-radius:10px;font-family:'Source Code Pro',monospace;font-size:0.72rem;text-align:center;">col 2</div>
+          <div style="background:#1a56a0;color:white;padding:14px;border-radius:10px;font-family:'Source Code Pro',monospace;font-size:0.72rem;text-align:center;">col 3</div>
+          <div style="grid-column:span 2;background:#2e86c1;color:white;padding:14px;border-radius:10px;font-family:'Source Code Pro',monospace;font-size:0.72rem;text-align:center;">spans 2 columns</div>
+          <div style="background:#2e86c1;color:white;padding:14px;border-radius:10px;font-family:'Source Code Pro',monospace;font-size:0.72rem;text-align:center;">col 3</div>
+          <div style="grid-column:span 3;background:#28c840;color:white;padding:14px;border-radius:10px;font-family:'Source Code Pro',monospace;font-size:0.72rem;text-align:center;">spans all 3 columns</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2>CSS Code Reference</h2>
+    <p class="sub">The key CSS patterns used throughout this portfolio.</p>
+    <div class="code-block">
+<span class="cc">/* CSS Custom Properties defined at root level */</span>
+<span class="ct">:root</span> {
+  <span class="ca">--primary</span>:    <span class="cv">#1a56a0</span>;
+  <span class="ca">--accent</span>:     <span class="cv">#2e86c1</span>;
+  <span class="ca">--background</span>: <span class="cv">#eef2f7</span>;
+  <span class="ca">--text</span>:       <span class="cv">#0d1b2a</span>;
+  <span class="ca">--radius</span>:     <span class="cv">18px</span>;
+}
+
+<span class="cc">/* Card hover lift using transition and transform */</span>
+<span class="ct">.card</span> {
+  <span class="ca">transition</span>: <span class="cv">all 0.25s ease</span>;
+  <span class="ca">border-radius</span>: <span class="cv">var(--radius)</span>;
+}
+<span class="ct">.card:hover</span> {
+  <span class="ca">transform</span>:   <span class="cv">translateY(-4px)</span>;
+  <span class="ca">box-shadow</span>:  <span class="cv">0 16px 40px rgba(26,86,160,0.12)</span>;
+}
+
+<span class="cc">/* Responsive grid using auto-fit */</span>
+<span class="ct">.grid</span> {
+  <span class="ca">display</span>:               <span class="cv">grid</span>;
+  <span class="ca">grid-template-columns</span>: <span class="cv">repeat(auto-fit, minmax(260px, 1fr))</span>;
+  <span class="ca">gap</span>:                   <span class="cv">20px</span>;
+}
+
+<span class="cc">/* Media query for mobile */</span>
+<span class="ct">@media (max-width: 768px)</span> {
+  <span class="ct">.page</span> { <span class="ca">padding</span>: <span class="cv">40px 24px</span>; }
+}
+    </div>
+  </div>
+
+</div>
+<footer class="site-footer">
+  <strong>Darsheel Chapagai</strong> ePortfolio
+  <span>CET138 Full Stack Development Assignment 1</span>
+</footer>
+</body>
+</html>
